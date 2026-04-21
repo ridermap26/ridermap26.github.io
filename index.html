@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>栖霞区爱心驿站地图</title>
+  <style>
+    html, body, #container {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+    .info-card {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .info-title {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+    .nav-btn {
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: #1677ff;
+      color: #fff;
+      border-radius: 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+<div id="container"></div>
+
+<script src="https://webapi.amap.com/maps?v=2.0&key=279aa37a61029cc3941a97af243fbd42"></script>
+
+<script>
+// 初始化地图
+var map = new AMap.Map('container', {
+  zoom: 12,
+  center: [118.92, 32.10]
+});
+
+// 定位
+AMap.plugin('AMap.Geolocation', function () {
+  var geolocation = new AMap.Geolocation({
+    enableHighAccuracy: true,
+    timeout: 10000,
+    zoomToAccuracy: true
+  });
+  map.addControl(geolocation);
+  geolocation.getCurrentPosition();
+});
+
+// ====== 你的真实数据 ======
+var stations = [
+  {
+    "name": "青马社区花园城“宁小蜂”驿站",
+    "street": "马群街道",
+    "address": "南京市栖霞区马群街道中山门大街699号招商花园城西侧",
+    "time": "未知",
+    "facilities": "座椅",
+    "lng": 118.894805,
+    "lat": 32.050694
+  },
+  {
+    "name": "仙林街道第一街区“宁小蜂”党群服务驿站",
+    "street": "仙林街道",
+    "address": "南京市栖霞区仙林街道学海路1号金鹰湖滨天地露天广场学津路北侧",
+    "time": "周一至周日 09:30-18:00",
+    "facilities": "空调，冰箱，热水，充电，休息，餐食加热，阅读，医药箱",
+    "lng": 118.925085,
+    "lat": 32.100412
+  },
+  {
+    "name": "仙林街道第三街区“宁小蜂”党群服务驿站",
+    "street": "仙林街道",
+    "address": "南京市栖霞区文苑路8号东城汇北广场",
+    "time": "周一至周日 09:30-18:00",
+    "facilities": "空调，冰箱，热水，充电，休息，餐食加热，阅读，医药箱",
+    "lng": 118.906913,
+    "lat": 32.097885
+  },
+  {
+    "name": "仙林街道第五街区“宁小蜂”党群服务驿站",
+    "street": "仙林街道",
+    "address": "南大仙林校区地铁站附近",
+    "time": "周一至周日 09:30-18:00",
+    "facilities": "空调，冰箱，热水，充电，休息，餐食加热，阅读，医药箱",
+    "lng": 118.961153,
+    "lat": 32.108193
+  },
+  {
+    "name": "仙林街道第二街区“宁小蜂”驿站（亚东商业广场）",
+    "street": "仙林街道",
+    "address": "南京市栖霞区学衡路5号",
+    "time": "周一至周日 09:30-18:00",
+    "facilities": "空调，冰箱，热水，充电，休息，餐食加热，阅读，医药箱",
+    "lng": 118.915937,
+    "lat": 32.094533
+  },
+  {
+    "name": "马群农情暖域工会驿站",
+    "street": "马群街道",
+    "address": "南京市栖霞区环陵路99号",
+    "time": "周一至周五 09:00-17:00",
+    "facilities": "未知",
+    "lng": 118.88744,
+    "lat": 32.050312
+  },
+  {
+    "name": "大成名店“宁小蜂”驿站",
+    "street": "仙林街道",
+    "address": "南京市栖霞区文苑路108号",
+    "time": "全天开放",
+    "facilities": "休息，充电，医药箱",
+    "lng": 118.922195,
+    "lat": 32.106965
+  }
+];
+
+// 创建标记
+stations.forEach(function(item) {
+
+  var marker = new AMap.Marker({
+    position: [item.lng, item.lat],
+    map: map
+  });
+
+  var content = `
+    <div class="info-card">
+      <div class="info-title">${item.name}</div>
+      <div>📍 所属街道：${item.street}</div>
+      <div>📍 地址：${item.address}</div>
+      <div>⏰ 营业时间：${item.time}</div>
+      <div>🧰 内部设施：${item.facilities}</div>
+      <div class="nav-btn" onclick="goNav(${item.lng}, ${item.lat})">
+        导航去这里
+      </div>
+    </div>
+  `;
+
+  var infoWindow = new AMap.InfoWindow({
+    content: content,
+    offset: new AMap.Pixel(0, -30)
+  });
+
+  marker.on('click', function () {
+    infoWindow.open(map, marker.getPosition());
+  });
+});
+
+// 导航
+function goNav(lng, lat) {
+  var url = `https://uri.amap.com/navigation?to=${lng},${lat}&mode=ride`;
+  window.open(url);
+}
+
+</script>
+</body>
+</html>
